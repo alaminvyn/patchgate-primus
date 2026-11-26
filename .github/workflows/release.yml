@@ -33,7 +33,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      PATCHGATE_ADDRESS: ${{ vars.PATCHGATE_ADDRESS }}
       VERSION: ${{ inputs.version }}
       RELEASE_TAG: ${{ inputs.tag }}
       REQUEST_NONCE: ${{ inputs.nonce }}

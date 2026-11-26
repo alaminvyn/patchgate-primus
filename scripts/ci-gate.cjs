@@ -1,5 +1,7 @@
 const fs = require('node:fs');
-const { Contract, JsonRpcProvider, getAddress, id, sha256 } = require('ethers');
+const { Contract, JsonRpcProvider, id, sha256 } = require('ethers');
+
+const address = "0x67179fF04f61202a95E061CE77c49f332C2a07Ca";
 
 const ABI = [
     'function repositoryId() view returns (uint256)',
@@ -9,7 +11,7 @@ const ABI = [
 ];
 
 async function main() {
-    const { PATCHGATE_ADDRESS, PATCHGATE_RPC, VERSION, RELEASE_TAG, REQUEST_NONCE, REQUEST_DEADLINE,
+    const { VERSION, RELEASE_TAG, REQUEST_NONCE, REQUEST_DEADLINE,
         GITHUB_SHA, GITHUB_REPOSITORY_ID, GITHUB_REF } = process.env;
     if (GITHUB_REF !== 'refs/heads/main' || !/^patchgate-demo-[a-z0-9.-]{1,48}$/.test(RELEASE_TAG)
         || !/^[0-9a-f]{40}$/.test(GITHUB_SHA) || !/^\d{1,18}$/.test(REQUEST_NONCE)
@@ -19,12 +21,11 @@ async function main() {
     const artifact = fs.readFileSync('patchgate-release.json');
     const metadata = JSON.parse(artifact);
     if (metadata.package !== 'pkg:npm/lodash@' + VERSION) throw Error('Artifact version mismatch');
-    const rpc = new JsonRpcProvider(PATCHGATE_RPC || 'https://sepolia.base.org');
+    const rpc = new JsonRpcProvider('https://sepolia.base.org');
     try {
         if ((await rpc.getNetwork()).chainId !== 84532n) throw Error('Unexpected chain');
         const block = await rpc.getBlock('finalized');
         if (!block || Date.now() / 1000 - block.timestamp > 1800) throw Error('Finalized chain data is unavailable or stale');
-        const address = getAddress(PATCHGATE_ADDRESS);
         if ((await rpc.getCode(address, block.number)) === '0x') throw Error('Gate contract missing');
         const gate = new Contract(address, ABI, rpc);
         const overrides = { blockTag: block.number };
