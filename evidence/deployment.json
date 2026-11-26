@@ -1,0 +1,40 @@
+{
+  "chainId": 84532,
+  "repositoryId": 1473335472,
+  "revision": "4c08f48976d22689e4a6dfb749f6682119a1f2f6",
+  "transaction": "0x7eee392bc339776d19a7a388f1bfc355b1f76acbb63eb693a0f1f8c9e0005320",
+  "block": 63926342,
+  "finalized": true,
+  "gate": "0x67179fF04f61202a95E061CE77c49f332C2a07Ca",
+  "verifier": "0xb5E5b0018BF1DB33CB254b0709a145287E5f0E6F",
+  "deployment": "0xed7aef1a0dc4378fd40a106c9f00228b9fadac04",
+  "operator": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+  "signer": "0x5Ed3176045F68617B0958a61ac1868875C98C14d",
+  "verifierOwner": "0x0000000000000000000000000000000000000000",
+  "gasUsed": "3972887",
+  "l1FeeETH": "0.000000364370273548",
+  "totalFeeETH": "0.000024201692273548",
+  "sourceVerification": [
+    {
+      "name": "PatchGate",
+      "address": "0x67179fF04f61202a95E061CE77c49f332C2a07Ca",
+      "completed": true,
+      "match": "exact_match",
+      "code": null
+    },
+    {
+      "name": "PatchGateDeployment",
+      "address": "0xed7aef1a0dc4378fd40a106c9f00228b9fadac04",
+      "completed": true,
+      "match": "exact_match",
+      "code": null
+    },
+    {
+      "name": "PrimusZKTLS",
+      "address": "0xb5E5b0018BF1DB33CB254b0709a145287E5f0E6F",
+      "completed": true,
+      "match": "exact_match",
+      "code": null
+    }
+  ]
+}

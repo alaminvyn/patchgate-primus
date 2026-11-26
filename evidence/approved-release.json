@@ -1,0 +1,121 @@
+{
+  "schema": "patchgate-evidence/v1",
+  "transaction": "0xeded79355a8e0840475f9b28c8834b3707a65a395a9bac18ca2edd102aceb56d",
+  "block": 63931147,
+  "finalized": true,
+  "registration": "0x2b665ad10c14d82eed3dda77ed40e943228594679e1a7a1b9994257ebc8ccdcb",
+  "release": {
+    "commit": "0x4c08f48976d22689e4a6dfb749f6682119a1f2f6",
+    "tagHash": "0x0c67656fa097f17affbf41385c9426fb03973c03d8b3a88732220582c0bc8f39",
+    "artifactSha256": "0xb447182346f7473e789859f65d515db61221f282e43a301cd379bbf1d2a610b1",
+    "integrityHash": "0xcbc3a2dac56c3281939a595c993d9a903c55c0e6bccccec5e018da649fede48c",
+    "version": 21,
+    "nonce": 21,
+    "deadline": 1795708280
+  },
+  "tag": "patchgate-demo-approved",
+  "digest": "0x8951160c8d46d05fa2b476db743760a07b5c045ab5609476b9d6eee513af2d32",
+  "publishUntil": 1795715298,
+  "relayed": true,
+  "receiptGasUsed": "680968",
+  "receiptFeeETH": "0.000004200137849414",
+  "replayResult": "Replay",
+  "npm": {
+    "recipient": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+    "request": {
+      "url": "https://registry.npmjs.org/lodash/4.17.21",
+      "header": "",
+      "method": "GET",
+      "body": ""
+    },
+    "reponseResolve": [
+      {
+        "keyName": "name",
+        "parseType": "",
+        "parsePath": "$.name"
+      },
+      {
+        "keyName": "version",
+        "parseType": "",
+        "parsePath": "$.version"
+      },
+      {
+        "keyName": "tarball",
+        "parseType": "",
+        "parsePath": "$.dist.tarball"
+      },
+      {
+        "keyName": "integrity",
+        "parseType": "",
+        "parsePath": "$.dist.integrity"
+      }
+    ],
+    "data": "{\"integrity\":\"sha512-v2kDEe57lecTulaDIuNTPy3Ry4gLGJ6Z1O3vE1krgXZNrsQ+LFTGHVxVjcXPs17LhbZVGedAJv8XZ1tvj5FvSg==\",\"name\":\"lodash\",\"tarball\":\"https://registry.npmjs.org/lodash/-/lodash-4.17.21.tgz\",\"version\":\"4.17.21\"}",
+    "attConditions": "[{\"op\":\"REVEAL_STRING\",\"field\":\"$.name\",\"reveal_id\":\"name\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.version\",\"reveal_id\":\"version\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.dist.tarball\",\"reveal_id\":\"tarball\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.dist.integrity\",\"reveal_id\":\"integrity\"}]",
+    "timestamp": 1795707813237,
+    "additionParams": "{\"algorithmType\":\"proxytls\",\"scope\":\"patchgate:8951160c8d46d05fa2b476db743760a07b5c045ab5609476b9d6eee513af2d32:npm\"}",
+    "attestors": [
+      {
+        "attestorAddr": "0x5ed3176045f68617b0958a61ac1868875c98c14d",
+        "url": "https://primuslabs.xyz"
+      }
+    ],
+    "signatures": [
+      "0x076cfcc6ceaa2156c0e30819604573237cbb272878bc386bc6a2b6576fc340094a9c72bb4b760c042e7cd43788b41083fe8644b6c285ded289bc8ebb1afa496d1b"
+    ]
+  },
+  "advisory": {
+    "recipient": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+    "request": {
+      "url": "https://api.osv.dev/v1/vulns/GHSA-35jh-r3h4-6jhm",
+      "header": "",
+      "method": "GET",
+      "body": ""
+    },
+    "reponseResolve": [
+      {
+        "keyName": "id",
+        "parseType": "",
+        "parsePath": "$.id"
+      },
+      {
+        "keyName": "alias",
+        "parseType": "",
+        "parsePath": "$.aliases[0]"
+      },
+      {
+        "keyName": "package",
+        "parseType": "",
+        "parsePath": "$.affected[0].package.name"
+      },
+      {
+        "keyName": "ecosystem",
+        "parseType": "",
+        "parsePath": "$.affected[0].package.ecosystem"
+      },
+      {
+        "keyName": "purl",
+        "parseType": "",
+        "parsePath": "$.affected[0].package.purl"
+      },
+      {
+        "keyName": "range",
+        "parseType": "",
+        "parsePath": "$.affected[0].ranges[0]"
+      }
+    ],
+    "data": "{\"alias\":\"CVE-2021-23337\",\"ecosystem\":\"npm\",\"id\":\"GHSA-35jh-r3h4-6jhm\",\"package\":\"lodash\",\"purl\":\"pkg:npm/lodash\",\"range\":\"{\\\"type\\\":\\\"SEMVER\\\",\\\"events\\\":[{\\\"introduced\\\":\\\"0\\\"},{\\\"fixed\\\":\\\"4.17.21\\\"}]}\"}",
+    "attConditions": "[{\"op\":\"REVEAL_STRING\",\"field\":\"$.id\",\"reveal_id\":\"id\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.aliases[0]\",\"reveal_id\":\"alias\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.affected[0].package.name\",\"reveal_id\":\"package\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.affected[0].package.ecosystem\",\"reveal_id\":\"ecosystem\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.affected[0].package.purl\",\"reveal_id\":\"purl\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.affected[0].ranges[0]\",\"reveal_id\":\"range\"}]",
+    "timestamp": 1795707822025,
+    "additionParams": "{\"algorithmType\":\"proxytls\",\"scope\":\"patchgate:8951160c8d46d05fa2b476db743760a07b5c045ab5609476b9d6eee513af2d32:osv\"}",
+    "attestors": [
+      {
+        "attestorAddr": "0x5ed3176045f68617b0958a61ac1868875c98c14d",
+        "url": "https://primuslabs.xyz"
+      }
+    ],
+    "signatures": [
+      "0x073bf3601879b61872a9176ee395cac29816c65a55693aa1b51d33dc2480960f46d03e7cb7f55ac88543d5c5a85c09f992e6f970c9859cd792b280af4ae698fe1b"
+    ]
+  }
+}

@@ -16,6 +16,9 @@
 - The Primus SDK still carries a development-only elliptic advisory. Application request signatures use ethers 6, with the signed request passed to the SDK. The hardened signing path passed the 19-test live local suite.
 - All four GitHub Actions commit pins resolved in their official repositories.
 
-## Pending public evidence
+## Public evidence
 
-Public deployment and finality, live Actions pass and fail runs, published artifact, and browser QA are pending. The smoke proofs in this repository were generated for the initial technical gate.
+- Base Sepolia finalized the approved authorization. Historical replay reproduced the passing digest, affected-version rejection, and replay rejection.
+- The [passing workflow](https://github.com/alaminvyn/patchgate-primus/actions/runs/45855890012) succeeded and published a 297-byte JSON manifest. Its downloaded bytes matched the authorized SHA-256.
+- The [affected workflow](https://github.com/alaminvyn/patchgate-primus/actions/runs/45855895892) failed for missing finalized authorization and skipped publication. GitHub returned 404 for both the affected tag and release.
+- Brave layout checks on the updated reviewer build found zero horizontal overflow and zero out-of-bounds content at 390, 768, 1280, 1440, and 1920 CSS pixels.

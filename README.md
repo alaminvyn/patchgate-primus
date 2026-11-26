@@ -6,6 +6,8 @@ PatchGate uses Primus zkTLS attestations from npm and OSV to authorize an exact 
 
 The demo covers npm lodash and [GHSA-35jh-r3h4-6jhm](https://osv.dev/vulnerability/GHSA-35jh-r3h4-6jhm). Version 4.17.20 is affected. Version 4.17.21 passes the selected advisory policy. Other advisories, dependency safety, and package provenance remain outside the policy.
 
+[Open the live reviewer dashboard](https://patchgate-ten.vercel.app) · [Inspect the finalized-release workflow](https://github.com/alaminvyn/patchgate-primus/actions/workflows/release.yml)
+
 ## Run locally
 
 Use Node.js 24 and the pinned pnpm version.

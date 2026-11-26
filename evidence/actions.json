@@ -1,0 +1,13 @@
+{
+  "approved": "https://github.com/alaminvyn/patchgate-primus/actions/runs/45855890012",
+  "affected": "https://github.com/alaminvyn/patchgate-primus/actions/runs/45855895892",
+  "revision": "4c08f48976d22689e4a6dfb749f6682119a1f2f6",
+  "approvedConclusion": "success",
+  "affectedConclusion": "failure",
+  "affectedPublish": "skipped",
+  "affectedError": "Missing or expired finalized authorization",
+  "release": "https://github.com/alaminvyn/patchgate-primus/releases/tag/patchgate-demo-approved",
+  "artifact": "https://github.com/alaminvyn/patchgate-primus/releases/download/patchgate-demo-approved/patchgate-release.json",
+  "sha256": "0xb447182346f7473e789859f65d515db61221f282e43a301cd379bbf1d2a610b1",
+  "artifactSize": 297
+}

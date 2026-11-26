@@ -6,7 +6,8 @@
 <meta name="description" content="Review the registry and advisory attestations behind a PatchGate release decision.">
 <meta property="og:title" content="PatchGate">
 <meta property="og:description" content="Security evidence. Verified releases.">
-<meta property="og:image" content="/social.png">
+<meta property="og:image" content="https://patchgate-ten.vercel.app/social.png">
+<meta property="og:url" content="https://patchgate-ten.vercel.app/">
 <meta name="theme-color" content="#0B1420">
 <link rel="icon" href="./logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,9 +31,9 @@
     <article class="proof"><p class="eyebrow">Registry</p><h3>Package integrity</h3><p class="muted" id="registry-text"></p><code id="integrity"></code><a id="npm-proof" href="./evidence/npm-4.17.21.proof.json">Inspect npm attestation</a></article>
     <article class="proof"><p class="eyebrow">Advisory database</p><h3>Known affected range</h3><p class="muted">OSV identifies npm lodash versions below 4.17.21 as affected by this advisory.</p><code>introduced 0 · fixed 4.17.21</code><a href="./evidence/osv.proof.json">Inspect OSV attestation</a></article>
   </div>
-  <div class="verification"><button id="verify" type="button">Verify archived evidence</button><p id="verification-result" role="status">Checks Primus signatures and the selected policy against the archived evidence.</p></div>
+  <div class="verification"><button id="verify" type="button">Verify archived evidence</button><button id="verify-tarball" type="button" class="secondary">Check tarball hash</button><p id="verification-result" role="status">Checks Primus signatures and the selected advisory policy.</p></div>
 </section>
-<section class="section" aria-labelledby="publication-title"><p class="eyebrow">Enforcement</p><h2 id="publication-title">From authorization to publication</h2><div class="proof-grid"><article class="proof"><h3>Base Sepolia authorization</h3><p class="muted">Public authorization evidence is pending deployment.</p></article><article class="proof"><h3>GitHub Actions release</h3><p class="muted">The release workflow requires finalized authorization for the exact artifact before its publish job can run. Public run evidence is pending.</p></article></div></section>
+<section class="section" aria-labelledby="publication-title"><p class="eyebrow">Enforcement</p><h2 id="publication-title">From authorization to publication</h2><div class="proof-grid"><article class="proof"><h3>Base Sepolia authorization</h3><p class="muted" id="chain-outcome">Loading chain evidence.</p><div class="evidence-links" id="chain-links"></div></article><article class="proof"><h3>GitHub Actions release</h3><p class="muted" id="ci-outcome">Loading publication evidence.</p><div class="evidence-links" id="ci-links"></div></article></div></section>
 <section class="section scope" id="scope"><p class="eyebrow">Policy scope</p><h2>What a pass establishes</h2><p>The selected release satisfies the pinned advisory rule for npm lodash. Other advisories, dependencies, package provenance, and application safety are outside this policy.</p><p>Primus signs the source evidence. The fallback verifier uses pinned upstream code and a frozen signer configuration. Fresh proof issuance uses a separate local SDK runner.</p></section>
 </main>
 <footer class="frame footer"><span>Powered by Primus zkTLS on Base Sepolia.</span><a href="#top">Back to top</a></footer>
