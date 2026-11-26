@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Review the registry and advisory attestations behind a PatchGate release decision.">
+<meta property="og:title" content="PatchGate">
+<meta property="og:description" content="Security evidence. Verified releases.">
+<meta property="og:image" content="/social.png">
+<meta name="theme-color" content="#0B1420">
+<link rel="icon" href="./logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+<title>PatchGate</title>
+<script type="module" src="./review.js"></script>
+</head>
+<body>
+<header class="top"><div class="frame bar"><a class="brand" href="#top"><img src="./logo.svg" alt="" width="34" height="34">PatchGate</a><nav aria-label="Main navigation"><a href="#evidence">Evidence</a><a href="#scope">Policy</a></nav><span class="network">Base Sepolia</span></div></header>
+<main class="frame" id="top">
+<section class="intro">
+  <div><p class="eyebrow">Software release authorization</p><h1>Security evidence.<br><span>Verified releases.</span></h1><p class="summary">Trace a release decision from npm package integrity and advisory evidence to the gate that controls publication.</p></div>
+  <aside aria-label="Policy details" class="policy"><div class="policy-top"><span>Release policy</span><img src="./logo.svg" width="56" height="56" alt=""></div><strong>lodash</strong><p>npm package · GHSA-35jh-r3h4-6jhm</p><p>Blocks versions affected by CVE-2021-23337.</p><a href="https://osv.dev/vulnerability/GHSA-35jh-r3h4-6jhm">Read the advisory</a></aside>
+</section>
+<section id="evidence" class="section" aria-labelledby="evidence-title">
+  <div class="section-top"><div><p class="eyebrow">Evidence trace</p><h2 id="evidence-title">Inspect a release</h2></div><label for="version">Package version<select id="version"><option>4.17.21</option><option>4.17.20</option></select></label></div>
+  <div class="decision"><div><span class="muted">Selected advisory policy</span><h3 id="decision-title">Loading evidence</h3></div><span id="decision-status" class="status"></span></div>
+  <div class="proof-grid">
+    <article class="proof"><p class="eyebrow">Registry</p><h3>Package integrity</h3><p class="muted" id="registry-text"></p><code id="integrity"></code><a id="npm-proof" href="./evidence/npm-4.17.21.proof.json">Inspect npm attestation</a></article>
+    <article class="proof"><p class="eyebrow">Advisory database</p><h3>Known affected range</h3><p class="muted">OSV identifies npm lodash versions below 4.17.21 as affected by this advisory.</p><code>introduced 0 · fixed 4.17.21</code><a href="./evidence/osv.proof.json">Inspect OSV attestation</a></article>
+  </div>
+  <div class="verification"><button id="verify" type="button">Verify archived evidence</button><p id="verification-result" role="status">Checks Primus signatures and the selected policy against the archived evidence.</p></div>
+</section>
+<section class="section" aria-labelledby="publication-title"><p class="eyebrow">Enforcement</p><h2 id="publication-title">From authorization to publication</h2><div class="proof-grid"><article class="proof"><h3>Base Sepolia authorization</h3><p class="muted">Public authorization evidence is pending deployment.</p></article><article class="proof"><h3>GitHub Actions release</h3><p class="muted">The release workflow requires finalized authorization for the exact artifact before its publish job can run. Public run evidence is pending.</p></article></div></section>
+<section class="section scope" id="scope"><p class="eyebrow">Policy scope</p><h2>What a pass establishes</h2><p>The selected release satisfies the pinned advisory rule for npm lodash. Other advisories, dependencies, package provenance, and application safety are outside this policy.</p><p>Primus signs the source evidence. The fallback verifier uses pinned upstream code and a frozen signer configuration. Fresh proof issuance uses a separate local SDK runner.</p></section>
+</main>
+<footer class="frame footer"><span>Powered by Primus zkTLS on Base Sepolia.</span><a href="#top">Back to top</a></footer>
+</body>
+</html>

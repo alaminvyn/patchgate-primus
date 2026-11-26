@@ -1,0 +1,93 @@
+name: PatchGate governed release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Exact lodash version
+        required: true
+        type: choice
+        options: ['4.17.21', '4.17.20']
+      tag:
+        description: Authorized release tag
+        required: true
+        type: string
+      nonce:
+        description: Release request nonce
+        required: true
+        type: string
+      deadline:
+        description: Release request deadline (Unix seconds)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: patchgate-release-${{ inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PATCHGATE_ADDRESS: ${{ vars.PATCHGATE_ADDRESS }}
+      VERSION: ${{ inputs.version }}
+      RELEASE_TAG: ${{ inputs.tag }}
+      REQUEST_NONCE: ${{ inputs.nonce }}
+      REQUEST_DEADLINE: ${{ inputs.deadline }}
+    outputs:
+      sha256: ${{ steps.authorize.outputs.artifact_sha256 }}
+      publish_until: ${{ steps.authorize.outputs.publish_until }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - run: |
+          npm install --global --ignore-scripts pnpm@11.25.0
+          pnpm install --prod --frozen-lockfile --ignore-scripts
+          node scripts/artifact.cjs "$VERSION" patchgate-release.json
+      - id: authorize
+        run: node scripts/ci-gate.cjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: authorized-release
+          path: patchgate-release.json
+          if-no-files-found: error
+
+  publish:
+    needs: gate
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_TAG: ${{ inputs.tag }}
+      EXPECTED_SHA256: ${{ needs.gate.outputs.sha256 }}
+      PUBLISH_UNTIL: ${{ needs.gate.outputs.publish_until }}
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: authorized-release
+      - name: Verify and publish authorized bytes
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF" == refs/heads/main ]]
+          [[ "$RELEASE_TAG" =~ ^patchgate-demo-[a-z0-9.-]{1,48}$ ]]
+          [[ "$EXPECTED_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$PUBLISH_UNTIL" =~ ^[0-9]{1,12}$ ]]
+          [[ "$(date +%s)" -lt "$PUBLISH_UNTIL" ]]
+          printf '%s  patchgate-release.json\n' "$EXPECTED_SHA256" | sha256sum --check -
+          # Creating the ref explicitly makes any pre-existing or competing tag fail closed.
+          gh api "repos/$GITHUB_REPOSITORY/git/refs" --method POST \
+            -f "ref=refs/tags/$RELEASE_TAG" -f "sha=$GITHUB_SHA" --silent
+          gh release create "$RELEASE_TAG" patchgate-release.json --verify-tag \
+            --repo "$GITHUB_REPOSITORY" --title "$RELEASE_TAG" \
+            --notes "PatchGate-authorized demonstration manifest. No executable dependency is included."

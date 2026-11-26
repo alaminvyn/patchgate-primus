@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "installCommand": "pnpm install --prod --frozen-lockfile --ignore-scripts",
+  "buildCommand": "node scripts/build.cjs",
+  "outputDirectory": "dist"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "patchgate",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "compile": "node scripts/compile.cjs",
+    "build": "node scripts/build.cjs",
+    "test": "node --test --test-reporter=tap --test-force-exit scripts/test-live-local.cjs"
+  },
+  "dependencies": {
+    "ethers": "6.15.0"
+  },
+  "devDependencies": {
+    "@openzeppelin/contracts": "5.4.0",
+    "@openzeppelin/contracts-upgradeable": "5.4.0",
+    "@primuslabs/zktls-core-sdk": "0.3.9",
+    "ganache": "7.9.2",
+    "solc": "0.8.28",
+    "tslib": "2.8.1"
+  },
+  "packageManager": "pnpm@11.25.0"
+}
