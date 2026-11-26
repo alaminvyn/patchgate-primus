@@ -10,6 +10,12 @@
 - Both exact npm tarballs matched their attested SHA-512 integrity. The tarballs were handled as bytes and were never installed or executed.
 - Solidity compilation and the static reviewer build completed successfully.
 
+## Dependency and build checks
+
+- The production audit reported zero known vulnerabilities after pinning patched ws.
+- The Primus SDK still carries a development-only elliptic advisory. Application request signatures use ethers 6, with the signed request passed to the SDK. The hardened signing path passed the 19-test live local suite.
+- All four GitHub Actions commit pins resolved in their official repositories.
+
 ## Pending public evidence
 
 Public deployment and finality, live Actions pass and fail runs, published artifact, and browser QA are pending. The smoke proofs in this repository were generated for the initial technical gate.

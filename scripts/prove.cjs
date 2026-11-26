@@ -1,6 +1,6 @@
 const fs = require('node:fs');
 const { PrimusCoreTLS } = require('@primuslabs/zktls-core-sdk');
-const { getAddress } = require('ethers');
+const { Wallet, getAddress, id } = require('ethers');
 
 const registryFields = { name: '$.name', version: '$.version', tarball: '$.dist.tarball', integrity: '$.dist.integrity' };
 const advisoryFields = {
@@ -33,7 +33,8 @@ async function proveRelease({ version, recipient, digest, credentialsFile }) {
         ['osv', 'https://api.osv.dev/v1/vulns/GHSA-35jh-r3h4-6jhm', advisoryFields],
     ];
     try {
-        await sdk.init(credentials.appId, credentials.appSecret, { logLevel: 'error' });
+        const signer = new Wallet(credentials.appSecret);
+        await sdk.init(credentials.appId, undefined, { logLevel: 'error' });
         const proofs = [];
         for (const [role, url, fields] of specs) {
             const selectors = Object.entries(fields).map(([keyName, parsePath]) => ({ keyName, parseType: 'json', parsePath }));
@@ -41,7 +42,11 @@ async function proveRelease({ version, recipient, digest, credentialsFile }) {
             const scope = 'patchgate:' + digest.slice(2).toLowerCase() + ':' + role;
             request.setAttMode({ algorithmType: 'proxytls' });
             request.setAdditionParams(JSON.stringify({ scope }));
-            const proof = await sdk.startAttestation(request, { timeout: 65000 });
+            const serialized = request.toJsonString();
+            // Primus signs the UTF-8 hex digest string, including its 0x prefix.
+            const appSignature = await signer.signMessage(id(serialized));
+            const signed = JSON.stringify({ attRequest: JSON.parse(serialized), appSignature });
+            const proof = await sdk.startAttestation(signed, { timeout: 65000 });
             if (!sdk.verifyAttestation(proof) || proof.request.url !== url ||
                 getAddress(proof.recipient) !== getAddress(recipient) ||
                 proof.additionParams !== JSON.stringify({ algorithmType: 'proxytls', scope })) {
